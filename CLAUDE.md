@@ -8,7 +8,7 @@ modules, no build step; released as an `.xpi` on GitHub Releases. README.md is t
 ```
 npm ci --no-audit --no-fund
 npm test           # unit tests (node --test, tests/*.test.mjs)
-npm run lint       # scripts/lint.mjs: web-ext lint, warnings fail except the Firefox-only ones
+npm run lint       # ESLint (eslint.config.mjs), then scripts/lint.mjs: web-ext lint, warnings fail except the Firefox-only ones
 npm run build      # web-ext-artifacts/pushover-notifier-<version>.xpi
 scripts/e2e.sh     # e2e in real Thunderbird builds in Docker (TB_BUILDS="latest:de"), log + screenshots in $ARTIFACTS
 scripts/docs-screenshots.sh [dir]   # regenerates docs/screenshots/ from the e2e run

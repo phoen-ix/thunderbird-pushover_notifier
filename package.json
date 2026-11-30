@@ -12,10 +12,14 @@
   "scripts": {
     "test": "node --test",
     "test:e2e": "sh tests/e2e/run.sh",
-    "lint": "node scripts/lint.mjs",
+    "lint": "eslint --max-warnings=0 . && node scripts/lint.mjs",
+    "lint:fix": "eslint --fix .",
     "build": "web-ext build --overwrite-dest --filename \"pushover-notifier-{version}.xpi\""
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
     "web-ext": "^10.8.0"
   },
   "webExt": {
@@ -25,6 +29,7 @@
       "tests",
       "docs",
       "scripts",
+      "eslint.config.mjs",
       "package.json",
       "package-lock.json",
       "web-ext-artifacts",

@@ -20,7 +20,7 @@ export class Marionette {
         return client;
       } catch (error) {
         if (Date.now() > deadline) {
-          throw new Error(`Could not connect to Marionette on port ${port}: ${error.message}`);
+          throw new Error(`Could not connect to Marionette on port ${port}: ${error.message}`, { cause: error });
         }
         await new Promise(resolve => setTimeout(resolve, 500));
       }

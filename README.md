@@ -94,11 +94,11 @@ Nothing is sent to the add-on's author or to anyone else, and the add-on collect
 The add-on is plain JavaScript (ES modules) without a build step. The tooling needs Node 26; the end-to-end image uses Node 26.13.1.
 
 ```sh
-npm ci             # installs web-ext (dev only); .npmrc takes only versions published at least a day ago
+npm ci             # installs web-ext and ESLint (dev only); .npmrc takes only versions published at least a day ago, runs no install scripts
 npm test           # unit tests (node:test)
 npm run test:e2e   # end-to-end tests in real Thunderbird builds (needs Docker)
 scripts/e2e.sh     # the same, keeping the log and screenshots in $ARTIFACTS
-npm run lint       # web-ext lint, warnings fail; scripts/lint.mjs skips only the Firefox-only ones ("messagesRead"/"accountsRead", Firefox for Android)
+npm run lint       # ESLint (eslint.config.mjs), then web-ext lint, warnings fail; scripts/lint.mjs skips only the Firefox-only ones ("messagesRead"/"accountsRead", Firefox for Android)
 npm run build      # creates web-ext-artifacts/pushover-notifier-<version>.xpi
 ```
 
@@ -154,7 +154,7 @@ scripts/docs-screenshots.sh /tmp/shots # or somewhere else
 - `tests/e2e/`: the end-to-end tests.
 - `scripts/docs-screenshots.sh`: regenerates `docs/screenshots/`.
 - `scripts/e2e.sh`: runs the end-to-end test with its log and screenshots in `$ARTIFACTS`.
-- `scripts/lint.mjs`: `npm run lint` (web-ext lint, warnings fail except the Firefox-only ones).
+- `scripts/lint.mjs`: the web-ext half of `npm run lint` (warnings fail except the Firefox-only ones).
 - `.github/workflows/`: CI (unit tests, lint, build, and the end-to-end test, one job per Thunderbird build) and the manual *Docs screenshots* workflow.
 
 ## License
