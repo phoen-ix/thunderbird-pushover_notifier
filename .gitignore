@@ -1,2 +1,12 @@
 node_modules/
 web-ext-artifacts/
+
+# Secrets, envs, test and coverage output (fleet STANDARDS.md)
+.env
+.venv/
+__pycache__/
+.coverage
+htmlcov/
+coverage/
+test-results/
+playwright-report/
