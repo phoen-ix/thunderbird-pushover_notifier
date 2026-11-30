@@ -7,7 +7,7 @@
   "repository": "github:phoen-ix/thunderbird-pushover_notifier",
   "type": "module",
   "engines": {
-    "node": ">=26"
+    "node": ">=26 <29"
   },
   "scripts": {
     "test": "node --test",
