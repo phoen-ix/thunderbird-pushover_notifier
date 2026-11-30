@@ -38,7 +38,9 @@ body {
   padding: 24px 16px 96px;
   background: var(--bg);
   color: var(--text);
-  font: 14px/1.45 system-ui, sans-serif;
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
 }
 
 main {
@@ -96,9 +98,9 @@ section {
   margin: 6px 0;
 }
 
-input[type="text"],
-input[type="password"],
-input[type="number"],
+input[type='text'],
+input[type='password'],
+input[type='number'],
 select,
 textarea {
   font: inherit;
@@ -111,7 +113,7 @@ textarea {
   max-width: 100%;
 }
 
-input[type="number"] {
+input[type='number'] {
   max-width: 10em;
 }
 

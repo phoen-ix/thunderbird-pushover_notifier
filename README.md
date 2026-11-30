@@ -27,7 +27,7 @@ This add-on is not affiliated with or endorsed by Pushover. It was created indep
 ## Quick start
 
 1. Download `pushover-notifier-<version>.xpi` from the [latest release](https://github.com/phoen-ix/thunderbird-pushover_notifier/releases/latest).
-2. In Thunderbird, open *Add-ons and Themes*, click the gear icon and choose *Install Add-on From File…*. The settings page opens automatically; later you reach it via *Add-ons and Themes → Pushover Notifier → Options*.
+2. In Thunderbird, open _Add-ons and Themes_, click the gear icon and choose _Install Add-on From File…_. The settings page opens automatically; later you reach it via _Add-ons and Themes → Pushover Notifier → Options_.
 3. Read the privacy notice and tick the consent checkbox.
 4. Enter your **user key** and **API token**. Use **Check keys** to verify them (Thunderbird asks once for permission to access `api.pushover.net`), and **Send test notification** to see a push arrive.
 5. Select the **accounts** to monitor and click **Save settings**.
@@ -36,7 +36,7 @@ This add-on is not affiliated with or endorsed by Pushover. It was created indep
 
 - **Thunderbird first:** update to 140 or newer; the add-on then updates as usual and keeps your keys, accounts and settings.
 - **Keys entered before:** notifications continue without any action. Otherwise tick the consent checkbox and enter your keys.
-- **Old behaviour:** untick *Skip mail marked as junk* for junk notifications, and set the summary threshold to 0 for one push per mail.
+- **Old behaviour:** untick _Skip mail marked as junk_ for junk notifications, and set the summary threshold to 0 for one push per mail.
 
 All changes in 2.0.0: [CHANGELOG.md](CHANGELOG.md).
 
@@ -44,27 +44,27 @@ All changes in 2.0.0: [CHANGELOG.md](CHANGELOG.md).
 
 <img src="docs/screenshots/options-first-run.png" alt="Settings page after a fresh install: consent unticked, empty keys, a warning that no account is selected" width="800">
 
-| Setting | Meaning |
-|---|---|
-| Send notifications for new mail | Master switch. |
-| Accounts to monitor | Only mail in these accounts notifies you. POP3 accounts that use the global Inbox deliver into *Local Folders*, so select that account for them. |
+| Setting                                                                | Meaning                                                                                                                                                                     |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Send notifications for new mail                                        | Master switch.                                                                                                                                                              |
+| Accounts to monitor                                                    | Only mail in these accounts notifies you. POP3 accounts that use the global Inbox deliver into _Local Folders_, so select that account for them.                            |
 | Only notify for mail that stays in the Inbox after message filters ran | See [Inbox-only mode](#inbox-only-mode). Without it, new mail in the Inbox and in normal folders notifies you. Special folders like Junk, Trash, Sent or Archives never do. |
-| Skip mail marked as junk | No notification for mail Thunderbird classified as junk. |
-| Only mail from senders / with subjects containing | One term per line. A mail must contain at least one term; case doesn't matter. Empty means all mail. |
-| Include a preview of the mail body | Adds the start of the body. *Maximum preview length*: 0 means as much as fits into Pushover's 1024 characters. |
-| Show the account name in the title | Useful when you monitor several accounts. |
-| Send one summary when at least this many mails arrive at once | Default 5; 0 turns summaries off. |
-| Priority, Sound, Device | Passed to Pushover. *Load sounds from Pushover* adds your custom sounds. *Device* can be left empty to send to all devices. |
-| Repeat every … seconds, Stop repeating after … seconds | Only for emergency priority. Pushover requires at least 30 s between repeats and at most 10800 s (3 h) in total. |
-| Write debug messages to the error console | Writes details to *Tools → Developer Tools → Error Console*. Keys and mail contents are never logged. |
+| Skip mail marked as junk                                               | No notification for mail Thunderbird classified as junk.                                                                                                                    |
+| Only mail from senders / with subjects containing                      | One term per line. A mail must contain at least one term; case doesn't matter. Empty means all mail.                                                                        |
+| Include a preview of the mail body                                     | Adds the start of the body. _Maximum preview length_: 0 means as much as fits into Pushover's 1024 characters.                                                              |
+| Show the account name in the title                                     | Useful when you monitor several accounts.                                                                                                                                   |
+| Send one summary when at least this many mails arrive at once          | Default 5; 0 turns summaries off.                                                                                                                                           |
+| Priority, Sound, Device                                                | Passed to Pushover. _Load sounds from Pushover_ adds your custom sounds. _Device_ can be left empty to send to all devices.                                                 |
+| Repeat every … seconds, Stop repeating after … seconds                 | Only for emergency priority. Pushover requires at least 30 s between repeats and at most 10800 s (3 h) in total.                                                            |
+| Write debug messages to the error console                              | Writes details to _Tools → Developer Tools → Error Console_. Keys and mail contents are never logged.                                                                       |
 
-The *Last notification* section shows the result of the last delivery. All settings at a glance, with a failed delivery: [full settings page](docs/screenshots/options-delivery-error.png). The page follows Thunderbird's dark mode and is available in German; all screenshots are in the [gallery](docs/screenshots/README.md).
+The _Last notification_ section shows the result of the last delivery. All settings at a glance, with a failed delivery: [full settings page](docs/screenshots/options-delivery-error.png). The page follows Thunderbird's dark mode and is available in German; all screenshots are in the [gallery](docs/screenshots/README.md).
 
 <img src="docs/screenshots/options-settings.dark.png" alt="The settings page in dark mode" width="800">
 
 ## Inbox-only mode
 
-Thunderbird reports new mail after running your message filters and junk classification. However, some filters act later: filters set to run *after junk classification*, and moves on IMAP servers that take a moment to complete. Thunderbird also reports each mail only once, in the folder where it first landed.
+Thunderbird reports new mail after running your message filters and junk classification. However, some filters act later: filters set to run _after junk classification_, and moves on IMAP servers that take a moment to complete. Thunderbird also reports each mail only once, in the folder where it first landed.
 
 With **Only notify for mail that stays in the Inbox** enabled, the add-on therefore:
 
@@ -72,15 +72,15 @@ With **Only notify for mail that stays in the Inbox** enabled, the add-on theref
 2. waits about 5 seconds,
 3. searches the Inbox for each mail (by its Message-ID) and only notifies you about those still there that were not marked as junk in the meantime.
 
-This is tested with POP3 and IMAP accounts and with all these filter kinds: moving to a folder, moving *after junk classification*, deleting, and marking as junk. See [Development](#development).
+This is tested with POP3 and IMAP accounts and with all these filter kinds: moving to a folder, moving _after junk classification_, deleting, and marking as junk. See [Development](#development).
 
 Known limits:
 
 - **One check after about 5 seconds:** a filter move still running then can still produce a notification.
-  - Most likely: a filter that runs *after junk classification* on an IMAP account. It acts last, and the move happens on the server (a slow server or a busy computer).
-  - On Thunderbird 140, IMAP filters that run *after junk classification* only run at the next folder update, so that mail notifies every time.
+  - Most likely: a filter that runs _after junk classification_ on an IMAP account. It acts last, and the move happens on the server (a slow server or a busy computer).
+  - On Thunderbird 140, IMAP filters that run _after junk classification_ only run at the next folder update, so that mail notifies every time.
   - Listening for the move doesn't help: the notification has been sent by the time the move completes, and Pushover can't take it back.
-- With the IMAP delete model *"Just mark it as deleted"*, a mail moved away on a server without MOVE support stays in the Inbox (marked as deleted) and may still notify you.
+- With the IMAP delete model _"Just mark it as deleted"_, a mail moved away on a server without MOVE support stays in the Inbox (marked as deleted) and may still notify you.
 - Notifications arrive a few seconds later than without this mode.
 
 ## Privacy
@@ -104,7 +104,7 @@ npm run build      # creates web-ext-artifacts/pushover-notifier-<version>.xpi
 
 The `.xpi` holds only the add-on files and `LICENSE`; README, CHANGELOG, docs, tests and scripts stay out (`webExt.ignoreFiles` in `package.json`).
 
-To try it out, open *Tools → Developer Tools → Debug Add-ons* in Thunderbird, click *Load Temporary Add-on…* and select `manifest.json`.
+To try it out, open _Tools → Developer Tools → Debug Add-ons_ in Thunderbird, click _Load Temporary Add-on…_ and select `manifest.json`.
 
 ### End-to-end tests
 
@@ -143,7 +143,7 @@ scripts/docs-screenshots.sh /tmp/shots # or somewhere else
 - **What it runs:** the end-to-end test in the current Thunderbird release in English and German. It keeps the English set plus the German `options-settings.de.png`.
 - **On a failed check:** it still copies the screenshots, then exits with an error; the log names the check.
 - **Before committing:** shrink the PNGs with `oxipng -o 4 --strip safe docs/screenshots/*.png`.
-- **On GitHub:** the manual *Docs screenshots* workflow does the same and returns them as an artifact.
+- **On GitHub:** the manual _Docs screenshots_ workflow does the same and returns them as an artifact.
 
 ### Layout
 
@@ -155,7 +155,7 @@ scripts/docs-screenshots.sh /tmp/shots # or somewhere else
 - `scripts/docs-screenshots.sh`: regenerates `docs/screenshots/`.
 - `scripts/e2e.sh`: runs the end-to-end test with its log and screenshots in `$ARTIFACTS`.
 - `scripts/lint.mjs`: the web-ext half of `npm run lint` (warnings fail except the Firefox-only ones).
-- `.github/workflows/`: CI (unit tests, lint, build, and the end-to-end test, one job per Thunderbird build) and the manual *Docs screenshots* workflow.
+- `.github/workflows/`: CI (unit tests, lint, build, and the end-to-end test, one job per Thunderbird build) and the manual _Docs screenshots_ workflow.
 
 ## License
 

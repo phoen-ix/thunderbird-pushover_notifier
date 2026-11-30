@@ -2,9 +2,9 @@
 // data-i18n (text content), data-i18n-placeholder, data-i18n-title or data-i18n-aria-label.
 
 const ATTRIBUTES = {
-  "data-i18n-placeholder": "placeholder",
-  "data-i18n-title": "title",
-  "data-i18n-aria-label": "aria-label",
+  'data-i18n-placeholder': 'placeholder',
+  'data-i18n-title': 'title',
+  'data-i18n-aria-label': 'aria-label',
 };
 
 export function t(key, substitutions) {
@@ -12,7 +12,7 @@ export function t(key, substitutions) {
 }
 
 export function localizeDocument(root = document) {
-  for (const element of root.querySelectorAll("[data-i18n]")) {
+  for (const element of root.querySelectorAll('[data-i18n]')) {
     element.textContent = t(element.dataset.i18n);
   }
   for (const [dataAttribute, attribute] of Object.entries(ATTRIBUTES)) {

@@ -1,31 +1,31 @@
 // Stored settings, their defaults and validation.
 // Keys from 1.x are unchanged, so upgrades need no migration.
 
-import { EMERGENCY, LIMITS } from "./pushover.mjs";
+import { EMERGENCY, LIMITS } from './pushover.mjs';
 
 export const DEFAULTS = Object.freeze({
-  pushoverUserKey: "",
-  pushoverAppToken: "",
-  pushoverDevice: "",
+  pushoverUserKey: '',
+  pushoverAppToken: '',
+  pushoverDevice: '',
   enableNotifications: true,
   dataConsent: false,
   selectedAccounts: Object.freeze([]),
   inboxOnly: false,
   skipJunk: true,
-  filterSender: "",
-  filterSubject: "",
+  filterSender: '',
+  filterSubject: '',
   includeBody: false,
   bodyCharLimit: 0,
   showAccountName: false,
   summaryThreshold: 5,
-  notificationPriority: "0",
-  notificationSound: "",
+  notificationPriority: '0',
+  notificationSound: '',
   retryInterval: 60,
   expireTime: 3600,
   debugLogging: false,
 });
 
-const PRIORITIES = ["-2", "-1", "0", "1", "2"];
+const PRIORITIES = ['-2', '-1', '0', '1', '2'];
 const MAX_SUMMARY_THRESHOLD = 100;
 
 /**
@@ -44,7 +44,7 @@ export function normalizeSettings(raw = {}) {
     enableNotifications: Boolean(s.enableNotifications),
     dataConsent: Boolean(s.dataConsent),
     selectedAccounts: Array.isArray(s.selectedAccounts)
-      ? s.selectedAccounts.filter(id => typeof id === "string")
+      ? s.selectedAccounts.filter((id) => typeof id === 'string')
       : [],
     inboxOnly: Boolean(s.inboxOnly),
     skipJunk: Boolean(s.skipJunk),
@@ -87,16 +87,16 @@ export async function saveSettings(values) {
 
 /** Remembers the outcome of the last delivery (shown on the options page). */
 export function saveLastStatus({ ok, error }) {
-  return messenger.storage.local.set({ lastStatus: { ok, time: Date.now(), error: error ?? "" } });
+  return messenger.storage.local.set({ lastStatus: { ok, time: Date.now(), error: error ?? '' } });
 }
 
 function toInt(value, fallback) {
-  const number = typeof value === "number" ? value : Number.parseInt(toText(value).trim(), 10);
+  const number = typeof value === 'number' ? value : Number.parseInt(toText(value).trim(), 10);
   return Number.isFinite(number) ? Math.trunc(number) : fallback;
 }
 
 function toText(value) {
-  return value == null ? "" : String(value);
+  return value == null ? '' : String(value);
 }
 
 function clamp(value, min, max) {

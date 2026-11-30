@@ -1,6 +1,8 @@
 {
   "extensionName": { "message": "Pushover Notifier" },
-  "extensionDescription": { "message": "Sendet eine Pushover-Benachrichtigung aufs Handy, wenn neue E-Mails eintreffen – auf Wunsch nur für E-Mails, die nach Ausführung der Nachrichtenfilter noch im Posteingang liegen." },
+  "extensionDescription": {
+    "message": "Sendet eine Pushover-Benachrichtigung aufs Handy, wenn neue E-Mails eintreffen – auf Wunsch nur für E-Mails, die nach Ausführung der Nachrichtenfilter noch im Posteingang liegen."
+  },
 
   "noSubject": { "message": "(kein Betreff)" },
   "summaryTitle": {
@@ -17,21 +19,31 @@
   "optionsTitle": { "message": "Pushover Notifier – Einstellungen" },
 
   "sectionPrivacy": { "message": "Datenschutz" },
-  "privacyText": { "message": "Wenn eine neue E-Mail eintrifft, sendet dieses Add-on Absender und Betreff (und, falls aktiviert, eine Vorschau des Inhalts) über eine verschlüsselte Verbindung mit deinen eigenen Pushover-Schlüsseln an Pushover (pushover.net). Pushover stellt die Nachricht dann auf deinen Geräten zu. Es wird nichts an den Autor des Add-ons oder an Dritte gesendet. Benachrichtigungen werden erst verschickt, wenn du unten zustimmst." },
-  "labelDataConsent": { "message": "Ich stimme zu, dass Absender, Betreff und, falls aktiviert, eine Inhaltsvorschau neuer E-Mails an Pushover gesendet werden." },
+  "privacyText": {
+    "message": "Wenn eine neue E-Mail eintrifft, sendet dieses Add-on Absender und Betreff (und, falls aktiviert, eine Vorschau des Inhalts) über eine verschlüsselte Verbindung mit deinen eigenen Pushover-Schlüsseln an Pushover (pushover.net). Pushover stellt die Nachricht dann auf deinen Geräten zu. Es wird nichts an den Autor des Add-ons oder an Dritte gesendet. Benachrichtigungen werden erst verschickt, wenn du unten zustimmst."
+  },
+  "labelDataConsent": {
+    "message": "Ich stimme zu, dass Absender, Betreff und, falls aktiviert, eine Inhaltsvorschau neuer E-Mails an Pushover gesendet werden."
+  },
 
   "sectionCredentials": { "message": "Pushover-Schlüssel" },
-  "credentialsHelp": { "message": "Deinen User Key findest du nach dem Anmelden im Pushover-Dashboard. Ein API-Token bekommst du, indem du unter pushover.net/apps/build eine Anwendung anlegst." },
+  "credentialsHelp": {
+    "message": "Deinen User Key findest du nach dem Anmelden im Pushover-Dashboard. Ein API-Token bekommst du, indem du unter pushover.net/apps/build eine Anwendung anlegst."
+  },
   "labelUserKey": { "message": "User Key (oder Group Key)" },
   "labelAppToken": { "message": "API-Token der Anwendung" },
   "buttonShow": { "message": "Anzeigen" },
   "buttonHide": { "message": "Verbergen" },
   "buttonValidate": { "message": "Schlüssel prüfen" },
   "buttonSendTest": { "message": "Testbenachrichtigung senden" },
-  "keysMalformed": { "message": "Pushover-Schlüssel bestehen aus 30 Buchstaben und Ziffern. Bitte prüfe das markierte Feld." },
+  "keysMalformed": {
+    "message": "Pushover-Schlüssel bestehen aus 30 Buchstaben und Ziffern. Bitte prüfe das markierte Feld."
+  },
   "keysMissing": { "message": "Bitte gib zuerst einen gültigen User Key und ein API-Token ein." },
   "tokenMissing": { "message": "Bitte gib zuerst ein gültiges API-Token ein." },
-  "permissionDenied": { "message": "Der Zugriff auf api.pushover.net wurde nicht erlaubt, daher ist diese Prüfung nicht möglich." },
+  "permissionDenied": {
+    "message": "Der Zugriff auf api.pushover.net wurde nicht erlaubt, daher ist diese Prüfung nicht möglich."
+  },
   "keysValid": {
     "message": "Die Schlüssel sind gültig. Aktive Geräte: $DEVICES$",
     "placeholders": { "devices": { "content": "$1", "example": "iphone, pixel" } }
@@ -51,23 +63,39 @@
 
   "sectionAccounts": { "message": "Überwachte Konten" },
   "accountsNone": { "message": "Keine Konten gefunden." },
-  "accountsNoneSelected": { "message": "Es ist kein Konto ausgewählt, daher werden keine Benachrichtigungen gesendet." },
-  "accountsPop3Hint": { "message": "POP3-Konten, die in den globalen Posteingang zustellen, empfangen ihre E-Mails in „Lokale Ordner“. Wähle für sie dieses Konto aus." },
+  "accountsNoneSelected": {
+    "message": "Es ist kein Konto ausgewählt, daher werden keine Benachrichtigungen gesendet."
+  },
+  "accountsPop3Hint": {
+    "message": "POP3-Konten, die in den globalen Posteingang zustellen, empfangen ihre E-Mails in „Lokale Ordner“. Wähle für sie dieses Konto aus."
+  },
 
   "sectionWhichMail": { "message": "Welche E-Mails" },
-  "labelInboxOnly": { "message": "Nur für E-Mails benachrichtigen, die nach den Nachrichtenfiltern im Posteingang bleiben" },
-  "inboxOnlyHelp": { "message": "E-Mails, die deine Filter in einen anderen Ordner verschieben, löschen oder als Junk markieren, lösen keine Benachrichtigung aus. Das Add-on wartet nach dem Eintreffen einige Sekunden und prüft dann, ob die E-Mail noch im Posteingang liegt; Benachrichtigungen kommen daher etwas später. Ein sehr langsames Verschieben auf dem Server (IMAP) kann trotzdem durchrutschen." },
+  "labelInboxOnly": {
+    "message": "Nur für E-Mails benachrichtigen, die nach den Nachrichtenfiltern im Posteingang bleiben"
+  },
+  "inboxOnlyHelp": {
+    "message": "E-Mails, die deine Filter in einen anderen Ordner verschieben, löschen oder als Junk markieren, lösen keine Benachrichtigung aus. Das Add-on wartet nach dem Eintreffen einige Sekunden und prüft dann, ob die E-Mail noch im Posteingang liegt; Benachrichtigungen kommen daher etwas später. Ein sehr langsames Verschieben auf dem Server (IMAP) kann trotzdem durchrutschen."
+  },
   "labelSkipJunk": { "message": "Als Junk markierte E-Mails überspringen" },
   "labelFilterSender": { "message": "Nur E-Mails von Absendern, die Folgendes enthalten" },
   "labelFilterSubject": { "message": "Nur E-Mails mit Betreff, der Folgendes enthält" },
-  "filterHelp": { "message": "Ein Begriff pro Zeile. Eine E-Mail muss mindestens einen der Begriffe enthalten; Groß-/Kleinschreibung ist egal. Beim Absender werden Name und Adresse durchsucht. Leer lassen, um alle E-Mails zuzulassen." },
+  "filterHelp": {
+    "message": "Ein Begriff pro Zeile. Eine E-Mail muss mindestens einen der Begriffe enthalten; Groß-/Kleinschreibung ist egal. Beim Absender werden Name und Adresse durchsucht. Leer lassen, um alle E-Mails zuzulassen."
+  },
 
   "sectionContent": { "message": "Inhalt der Benachrichtigung" },
   "labelIncludeBody": { "message": "Vorschau des E-Mail-Inhalts mitsenden" },
-  "labelBodyCharLimit": { "message": "Maximale Länge der Vorschau in Zeichen (0 = so viel wie passt; Pushover erlaubt insgesamt 1024 Zeichen)" },
+  "labelBodyCharLimit": {
+    "message": "Maximale Länge der Vorschau in Zeichen (0 = so viel wie passt; Pushover erlaubt insgesamt 1024 Zeichen)"
+  },
   "labelShowAccountName": { "message": "Kontoname im Titel anzeigen" },
-  "labelSummaryThreshold": { "message": "Eine Zusammenfassung senden, wenn mindestens so viele E-Mails gleichzeitig eintreffen" },
-  "summaryHelp": { "message": "Zum Beispiel beim Start von Thunderbird oder wenn es wieder online geht. 0 schaltet Zusammenfassungen ab und sendet eine Benachrichtigung pro E-Mail." },
+  "labelSummaryThreshold": {
+    "message": "Eine Zusammenfassung senden, wenn mindestens so viele E-Mails gleichzeitig eintreffen"
+  },
+  "summaryHelp": {
+    "message": "Zum Beispiel beim Start von Thunderbird oder wenn es wieder online geht. 0 schaltet Zusammenfassungen ab und sendet eine Benachrichtigung pro E-Mail."
+  },
 
   "sectionDelivery": { "message": "Zustellung" },
   "labelPriority": { "message": "Priorität" },
@@ -94,7 +122,9 @@
 
   "sectionAdvanced": { "message": "Erweitert" },
   "labelDebugLogging": { "message": "Debug-Meldungen in die Fehlerkonsole schreiben" },
-  "debugHelp": { "message": "Zu öffnen über Extras → Entwicklerwerkzeuge → Fehlerkonsole. Schlüssel und E-Mail-Inhalte werden nie protokolliert." },
+  "debugHelp": {
+    "message": "Zu öffnen über Extras → Entwicklerwerkzeuge → Fehlerkonsole. Schlüssel und E-Mail-Inhalte werden nie protokolliert."
+  },
 
   "sectionLastStatus": { "message": "Letzte Benachrichtigung" },
   "lastStatusNone": { "message": "Noch keine Benachrichtigung gesendet." },
@@ -112,5 +142,7 @@
 
   "buttonSave": { "message": "Einstellungen speichern" },
   "saved": { "message": "Einstellungen gespeichert." },
-  "savedWithoutConsent": { "message": "Einstellungen gespeichert, aber es werden keine Benachrichtigungen gesendet, bis du oben dem Datenschutzhinweis zustimmst." }
+  "savedWithoutConsent": {
+    "message": "Einstellungen gespeichert, aber es werden keine Benachrichtigungen gesendet, bis du oben dem Datenschutzhinweis zustimmst."
+  }
 }

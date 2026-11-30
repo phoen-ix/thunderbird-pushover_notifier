@@ -1,35 +1,40 @@
 // Turns mail data into Pushover notification texts.
 // Pure module: translations come in through the `t(key, substitutions)` argument.
 
-import { LIMITS } from "./pushover.mjs";
+import { LIMITS } from './pushover.mjs';
 
-const ELLIPSIS = "…";
+const ELLIPSIS = '…';
 const SUMMARY_LINE_LIMIT = 120;
 // Mail clocks are often slightly off; only reject dates clearly in the future.
 const MAX_CLOCK_SKEW_MS = 5 * 60 * 1000;
 
 /** Length in Unicode code points, which is what Pushover counts. */
 export function charLength(text) {
-  return Array.from(String(text ?? "")).length;
+  return Array.from(String(text ?? '')).length;
 }
 
 /** Cuts `text` to at most `max` code points, marking the cut with an ellipsis. */
 export function truncateChars(text, max) {
-  const chars = Array.from(String(text ?? ""));
+  const chars = Array.from(String(text ?? ''));
   if (chars.length <= max) {
-    return chars.join("");
+    return chars.join('');
   }
   if (max <= 0) {
-    return "";
+    return '';
   }
-  return chars.slice(0, max - 1).join("").trimEnd() + ELLIPSIS;
+  return (
+    chars
+      .slice(0, max - 1)
+      .join('')
+      .trimEnd() + ELLIPSIS
+  );
 }
 
 /** Splits a filter setting into lower-cased terms, one per line. */
 export function parseTerms(text) {
-  return String(text ?? "")
+  return String(text ?? '')
     .split(/\r?\n/)
-    .map(term => term.trim().toLowerCase())
+    .map((term) => term.trim().toLowerCase())
     .filter(Boolean);
 }
 
@@ -38,23 +43,23 @@ export function matchesAny(value, terms) {
   if (terms.length === 0) {
     return true;
   }
-  const haystack = String(value ?? "").toLowerCase();
-  return terms.some(term => haystack.includes(term));
+  const haystack = String(value ?? '').toLowerCase();
+  return terms.some((term) => haystack.includes(term));
 }
 
 /** Collapses the whitespace of a mail body into something readable on a phone. */
 export function cleanBody(text) {
-  return String(text ?? "")
-    .replace(/\r\n?/g, "\n")
-    .replace(/[ \t\f\v\u00a0]+/g, " ")
-    .replace(/ ?\n ?/g, "\n")
-    .replace(/\n{3,}/g, "\n\n")
+  return String(text ?? '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/[ \t\f\v\u00a0]+/g, ' ')
+    .replace(/ ?\n ?/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
     .trim();
 }
 
 /** Display name of an RFC 5322 mailbox, for when Thunderbird's parser is unavailable. */
 export function fallbackSenderName(author) {
-  const raw = String(author ?? "").trim();
+  const raw = String(author ?? '').trim();
   const match = raw.match(/^"?([^"<]*?)"?\s*<([^>]*)>$/);
   if (match) {
     return match[1].trim() || match[2].trim();
@@ -80,7 +85,7 @@ export function safeTimestamp(date, now = Date.now()) {
  */
 export function buildMailNotification({ sender, accountName, subject, body, date }, settings, t) {
   const titleText = settings.showAccountName && accountName ? `${sender} · ${accountName}` : sender;
-  let message = String(subject ?? "").trim() || t("noSubject");
+  let message = String(subject ?? '').trim() || t('noSubject');
   if (body) {
     const bodyLimit = settings.bodyCharLimit > 0 ? settings.bodyCharLimit : LIMITS.message;
     message += `\n\n${truncateChars(body, bodyLimit)}`;
@@ -98,9 +103,9 @@ export function buildMailNotification({ sender, accountName, subject, body, date
  */
 export function buildSummaryNotification(items, { accountName } = {}, t) {
   const count = String(items.length);
-  const titleText = accountName ? `${t("summaryTitle", [count])} · ${accountName}` : t("summaryTitle", [count]);
+  const titleText = accountName ? `${t('summaryTitle', [count])} · ${accountName}` : t('summaryTitle', [count]);
   const lines = items.map(({ sender, subject }) =>
-    truncateChars(`${sender}: ${String(subject ?? "").trim() || t("noSubject")}`, SUMMARY_LINE_LIMIT)
+    truncateChars(`${sender}: ${String(subject ?? '').trim() || t('noSubject')}`, SUMMARY_LINE_LIMIT),
   );
 
   const shown = [];
@@ -108,20 +113,20 @@ export function buildSummaryNotification(items, { accountName } = {}, t) {
     const remaining = lines.length - shown.length - 1;
     const candidate = [...shown, line];
     if (remaining > 0) {
-      candidate.push(t("summaryMore", [String(remaining)]));
+      candidate.push(t('summaryMore', [String(remaining)]));
     }
-    if (charLength(candidate.join("\n")) > LIMITS.message) {
+    if (charLength(candidate.join('\n')) > LIMITS.message) {
       break;
     }
     shown.push(line);
   }
   const hidden = lines.length - shown.length;
   if (hidden > 0) {
-    shown.push(t("summaryMore", [String(hidden)]));
+    shown.push(t('summaryMore', [String(hidden)]));
   }
 
   return {
     title: truncateChars(titleText, LIMITS.title),
-    message: truncateChars(shown.join("\n"), LIMITS.message),
+    message: truncateChars(shown.join('\n'), LIMITS.message),
   };
 }

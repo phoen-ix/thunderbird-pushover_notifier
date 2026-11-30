@@ -1,7 +1,7 @@
 // Helpers around Thunderbird's messages, folders and messengerUtilities APIs.
 // `messenger.*` is only touched inside functions, so this module can be imported by tests.
 
-import { cleanBody, fallbackSenderName } from "./format.mjs";
+import { cleanBody, fallbackSenderName } from './format.mjs';
 
 /** Yields every message of a MessageList, fetching further pages as needed. */
 export async function* iterateMessages(list) {
@@ -31,7 +31,7 @@ export async function queryAll(queryInfo) {
 }
 
 export function isInboxFolder(folder) {
-  return Array.isArray(folder?.specialUse) && folder.specialUse.includes("inbox");
+  return Array.isArray(folder?.specialUse) && folder.specialUse.includes('inbox');
 }
 
 /** Display name (or address) of the sender. */
@@ -39,7 +39,7 @@ export async function getSenderName(author) {
   try {
     const [mailbox] = await messenger.messengerUtilities.parseMailboxString(author);
     if (mailbox) {
-      return mailbox.name || mailbox.email || String(author ?? "");
+      return mailbox.name || mailbox.email || String(author ?? '');
     }
   } catch {
     // Fall through to the simple parser.
@@ -51,19 +51,19 @@ export async function getSenderName(author) {
 export async function getBodyPreview(messageId) {
   try {
     const parts = await messenger.messages.listInlineTextParts(messageId);
-    const ofType = type => parts.find(part => part.contentType?.toLowerCase() === type && part.content?.trim());
-    const plain = ofType("text/plain");
+    const ofType = (type) => parts.find((part) => part.contentType?.toLowerCase() === type && part.content?.trim());
+    const plain = ofType('text/plain');
     if (plain) {
       return cleanBody(plain.content);
     }
-    const html = ofType("text/html");
+    const html = ofType('text/html');
     if (html) {
       return cleanBody(await messenger.messengerUtilities.convertToPlainText(html.content));
     }
   } catch (error) {
-    console.warn("Pushover Notifier: could not read message body:", error.message);
+    console.warn('Pushover Notifier: could not read message body:', error.message);
   }
-  return "";
+  return '';
 }
 
 /**
@@ -90,7 +90,7 @@ export async function filterStillInInbox(candidates, { get, queryAll, skipJunk }
 }
 
 async function isStillInInbox(candidate, { get, queryAll, skipJunk }) {
-  const wanted = message => !(skipJunk && message.junk);
+  const wanted = (message) => !(skipJunk && message.junk);
 
   if (candidate.headerMessageId && candidate.folderId) {
     try {

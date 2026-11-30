@@ -1,10 +1,10 @@
 // Thin client for the Pushover API (https://pushover.net/api).
 // Pure module: no `messenger.*` access, so it can be unit-tested with Node.
 
-export const API_BASE = "https://api.pushover.net/1";
+export const API_BASE = 'https://api.pushover.net/1';
 
 // messages.json answers with CORS `*`, the other endpoints do not and need this host permission.
-export const HOST_PERMISSION = Object.freeze({ origins: ["https://api.pushover.net/*"] });
+export const HOST_PERMISSION = Object.freeze({ origins: ['https://api.pushover.net/*'] });
 
 export const LIMITS = Object.freeze({
   message: 1024,
@@ -19,35 +19,35 @@ export const EMERGENCY = Object.freeze({
 export const RETRY_DELAY_MS = 5000;
 
 export const BUILTIN_SOUNDS = Object.freeze({
-  pushover: "Pushover (default)",
-  bike: "Bike",
-  bugle: "Bugle",
-  cashregister: "Cash Register",
-  classical: "Classical",
-  cosmic: "Cosmic",
-  falling: "Falling",
-  gamelan: "Gamelan",
-  incoming: "Incoming",
-  intermission: "Intermission",
-  magic: "Magic",
-  mechanical: "Mechanical",
-  pianobar: "Piano Bar",
-  siren: "Siren",
-  spacealarm: "Space Alarm",
-  tugboat: "Tug Boat",
-  alien: "Alien Alarm (long)",
-  climb: "Climb (long)",
-  persistent: "Persistent (long)",
-  echo: "Pushover Echo (long)",
-  updown: "Up Down (long)",
-  vibrate: "Vibrate Only",
-  none: "None (silent)",
+  pushover: 'Pushover (default)',
+  bike: 'Bike',
+  bugle: 'Bugle',
+  cashregister: 'Cash Register',
+  classical: 'Classical',
+  cosmic: 'Cosmic',
+  falling: 'Falling',
+  gamelan: 'Gamelan',
+  incoming: 'Incoming',
+  intermission: 'Intermission',
+  magic: 'Magic',
+  mechanical: 'Mechanical',
+  pianobar: 'Piano Bar',
+  siren: 'Siren',
+  spacealarm: 'Space Alarm',
+  tugboat: 'Tug Boat',
+  alien: 'Alien Alarm (long)',
+  climb: 'Climb (long)',
+  persistent: 'Persistent (long)',
+  echo: 'Pushover Echo (long)',
+  updown: 'Up Down (long)',
+  vibrate: 'Vibrate Only',
+  none: 'None (silent)',
 });
 
 const KEY_PATTERN = /^[A-Za-z0-9]{30}$/;
 
 export function isValidKey(value) {
-  return KEY_PATTERN.test(String(value ?? ""));
+  return KEY_PATTERN.test(String(value ?? ''));
 }
 
 /**
@@ -61,13 +61,13 @@ export function buildRequestParams(settings, { title, message, timestamp }) {
     message,
     priority: settings.notificationPriority,
   });
-  if (title) params.set("title", title);
-  if (timestamp) params.set("timestamp", String(timestamp));
-  if (settings.notificationSound) params.set("sound", settings.notificationSound);
-  if (settings.pushoverDevice) params.set("device", settings.pushoverDevice);
-  if (settings.notificationPriority === "2") {
-    params.set("retry", String(settings.retryInterval));
-    params.set("expire", String(settings.expireTime));
+  if (title) params.set('title', title);
+  if (timestamp) params.set('timestamp', String(timestamp));
+  if (settings.notificationSound) params.set('sound', settings.notificationSound);
+  if (settings.pushoverDevice) params.set('device', settings.pushoverDevice);
+  if (settings.notificationPriority === '2') {
+    params.set('retry', String(settings.retryInterval));
+    params.set('expire', String(settings.expireTime));
   }
   return params;
 }
@@ -114,7 +114,7 @@ export async function fetchSounds(token, { fetch = globalThis.fetch } = {}) {
 
 async function post(fetch, url, body) {
   try {
-    return await evaluate(await fetch(url, { method: "POST", body }));
+    return await evaluate(await fetch(url, { method: 'POST', body }));
   } catch (error) {
     return networkFailure(error);
   }
@@ -141,9 +141,9 @@ async function evaluate(response) {
 
 function describeError(status, data) {
   if (status === 429) {
-    return "Pushover message limit reached (HTTP 429)";
+    return 'Pushover message limit reached (HTTP 429)';
   }
-  const errors = Array.isArray(data?.errors) ? data.errors.join("; ") : "";
+  const errors = Array.isArray(data?.errors) ? data.errors.join('; ') : '';
   return errors ? `${errors} (HTTP ${status})` : `HTTP ${status}`;
 }
 
@@ -156,5 +156,5 @@ function strip({ ok, status, error }) {
 }
 
 function delay(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }

@@ -15,14 +15,8 @@
       }
     }
   },
-  "permissions": [
-    "messagesRead",
-    "accountsRead",
-    "storage"
-  ],
-  "optional_host_permissions": [
-    "https://api.pushover.net/*"
-  ],
+  "permissions": ["messagesRead", "accountsRead", "storage"],
+  "optional_host_permissions": ["https://api.pushover.net/*"],
   "background": {
     "scripts": ["background.js"],
     "type": "module"

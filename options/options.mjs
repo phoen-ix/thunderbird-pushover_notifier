@@ -1,4 +1,4 @@
-import { loadSettings, normalizeSettings, saveLastStatus, saveSettings } from "../modules/settings.mjs";
+import { loadSettings, normalizeSettings, saveLastStatus, saveSettings } from '../modules/settings.mjs';
 import {
   BUILTIN_SOUNDS,
   HOST_PERMISSION,
@@ -7,37 +7,37 @@ import {
   isValidKey,
   sendNotification,
   validateUser,
-} from "../modules/pushover.mjs";
-import { localizeDocument, t } from "../modules/i18n.mjs";
+} from '../modules/pushover.mjs';
+import { localizeDocument, t } from '../modules/i18n.mjs';
 
 const CHECKBOXES = [
-  "dataConsent",
-  "enableNotifications",
-  "inboxOnly",
-  "skipJunk",
-  "includeBody",
-  "showAccountName",
-  "debugLogging",
+  'dataConsent',
+  'enableNotifications',
+  'inboxOnly',
+  'skipJunk',
+  'includeBody',
+  'showAccountName',
+  'debugLogging',
 ];
 const VALUES = [
-  "pushoverUserKey",
-  "pushoverAppToken",
-  "pushoverDevice",
-  "filterSender",
-  "filterSubject",
-  "bodyCharLimit",
-  "summaryThreshold",
-  "notificationPriority",
-  "notificationSound",
-  "retryInterval",
-  "expireTime",
+  'pushoverUserKey',
+  'pushoverAppToken',
+  'pushoverDevice',
+  'filterSender',
+  'filterSubject',
+  'bodyCharLimit',
+  'summaryThreshold',
+  'notificationPriority',
+  'notificationSound',
+  'retryInterval',
+  'expireTime',
 ];
-const KEY_FIELDS = ["pushoverUserKey", "pushoverAppToken"];
+const KEY_FIELDS = ['pushoverUserKey', 'pushoverAppToken'];
 const SAVED_MESSAGE_MS = 4000;
 
-const $ = id => document.getElementById(id);
+const $ = (id) => document.getElementById(id);
 
-init().catch(error => console.error("Pushover Notifier options:", error));
+init().catch((error) => console.error('Pushover Notifier options:', error));
 
 async function init() {
   localizeDocument();
@@ -54,38 +54,38 @@ async function init() {
   renderLastStatus(stored.lastStatus);
   updateDependentFields();
 
-  $("settings-form").addEventListener("submit", onSave);
-  $("settings-form").addEventListener("change", updateDependentFields);
-  $("toggle-token").addEventListener("click", onToggleToken);
-  $("validate-keys").addEventListener("click", onValidate);
-  $("send-test").addEventListener("click", onSendTest);
-  $("load-sounds").addEventListener("click", onLoadSounds);
+  $('settings-form').addEventListener('submit', onSave);
+  $('settings-form').addEventListener('change', updateDependentFields);
+  $('toggle-token').addEventListener('click', onToggleToken);
+  $('validate-keys').addEventListener('click', onValidate);
+  $('send-test').addEventListener('click', onSendTest);
+  $('load-sounds').addEventListener('click', onLoadSounds);
   for (const id of KEY_FIELDS) {
-    $(id).addEventListener("input", () => $(id).classList.remove("invalid"));
+    $(id).addEventListener('input', () => $(id).classList.remove('invalid'));
   }
   messenger.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && changes.lastStatus) {
+    if (area === 'local' && changes.lastStatus) {
       renderLastStatus(changes.lastStatus.newValue);
     }
   });
 }
 
 function renderAccounts(accounts) {
-  const list = $("accounts-list");
+  const list = $('accounts-list');
   if (accounts.length === 0) {
-    const empty = document.createElement("p");
-    empty.textContent = t("accountsNone");
+    const empty = document.createElement('p');
+    empty.textContent = t('accountsNone');
     list.append(empty);
     return;
   }
   for (const account of accounts) {
-    const label = document.createElement("label");
-    label.className = "check";
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.name = "account";
+    const label = document.createElement('label');
+    label.className = 'check';
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.name = 'account';
     checkbox.value = account.id;
-    const name = document.createElement("span");
+    const name = document.createElement('span');
     name.textContent = account.name;
     label.append(checkbox, name);
     list.append(label);
@@ -93,9 +93,9 @@ function renderAccounts(accounts) {
 }
 
 function renderSounds(customSounds, selected) {
-  const select = $("notificationSound");
+  const select = $('notificationSound');
   const sounds = customSounds && Object.keys(customSounds).length > 0 ? customSounds : BUILTIN_SOUNDS;
-  select.replaceChildren(new Option(t("soundDefault"), ""));
+  select.replaceChildren(new Option(t('soundDefault'), ''));
   for (const [value, label] of Object.entries(sounds)) {
     select.append(new Option(label, value));
   }
@@ -103,19 +103,19 @@ function renderSounds(customSounds, selected) {
   if (selected && !Object.hasOwn(sounds, selected)) {
     select.append(new Option(selected, selected));
   }
-  select.value = selected ?? "";
+  select.value = selected ?? '';
 }
 
 function renderLastStatus(status) {
-  const element = $("last-status");
+  const element = $('last-status');
   if (!status) {
-    element.textContent = t("lastStatusNone");
-    element.className = "status";
+    element.textContent = t('lastStatusNone');
+    element.className = 'status';
     return;
   }
   const time = new Date(status.time).toLocaleString();
-  element.textContent = status.ok ? t("lastStatusOk", [time]) : t("lastStatusError", [time, status.error]);
-  element.className = `status ${status.ok ? "ok" : "error"}`;
+  element.textContent = status.ok ? t('lastStatusOk', [time]) : t('lastStatusError', [time, status.error]);
+  element.className = `status ${status.ok ? 'ok' : 'error'}`;
 }
 
 function fillForm(settings) {
@@ -140,16 +140,17 @@ function readForm() {
   }
   values.selectedAccounts = Array.from(
     document.querySelectorAll('input[name="account"]:checked'),
-    checkbox => checkbox.value
+    (checkbox) => checkbox.value,
   );
   return values;
 }
 
 function updateDependentFields() {
-  $("emergency-settings").hidden = $("notificationPriority").value !== "2";
-  $("bodyCharLimit").disabled = !$("includeBody").checked;
-  $("accounts-warning").hidden = document.querySelector('input[name="account"]:checked') !== null
-    || document.querySelector('input[name="account"]') === null;
+  $('emergency-settings').hidden = $('notificationPriority').value !== '2';
+  $('bodyCharLimit').disabled = !$('includeBody').checked;
+  $('accounts-warning').hidden =
+    document.querySelector('input[name="account"]:checked') !== null ||
+    document.querySelector('input[name="account"]') === null;
 }
 
 /** Highlights malformed keys. Empty keys are allowed (the add-on simply stays inactive). */
@@ -157,8 +158,8 @@ function checkKeys() {
   let valid = true;
   for (const id of KEY_FIELDS) {
     const value = $(id).value.trim();
-    const ok = value === "" || isValidKey(value);
-    $(id).classList.toggle("invalid", !ok);
+    const ok = value === '' || isValidKey(value);
+    $(id).classList.toggle('invalid', !ok);
     valid &&= ok;
   }
   return valid;
@@ -166,9 +167,9 @@ function checkKeys() {
 
 async function onSave(event) {
   event.preventDefault();
-  const status = $("save-status");
+  const status = $('save-status');
   if (!checkKeys()) {
-    showStatus(status, t("keysMalformed"), "error");
+    showStatus(status, t('keysMalformed'), 'error');
     return;
   }
   const settings = await saveSettings(readForm());
@@ -176,82 +177,82 @@ async function onSave(event) {
   fillForm(settings);
   updateDependentFields();
   if (settings.enableNotifications && !settings.dataConsent) {
-    showStatus(status, t("savedWithoutConsent"), "error");
+    showStatus(status, t('savedWithoutConsent'), 'error');
   } else {
-    showStatus(status, t("saved"), "ok", SAVED_MESSAGE_MS);
+    showStatus(status, t('saved'), 'ok', SAVED_MESSAGE_MS);
   }
 }
 
 function onToggleToken() {
-  const input = $("pushoverAppToken");
-  const reveal = input.type === "password";
-  input.type = reveal ? "text" : "password";
-  $("toggle-token").textContent = t(reveal ? "buttonHide" : "buttonShow");
+  const input = $('pushoverAppToken');
+  const reveal = input.type === 'password';
+  input.type = reveal ? 'text' : 'password';
+  $('toggle-token').textContent = t(reveal ? 'buttonHide' : 'buttonShow');
 }
 
 async function onValidate() {
-  const status = $("credentials-status");
+  const status = $('credentials-status');
   const settings = normalizeSettings(readForm());
   if (!checkKeys() || !settings.pushoverUserKey || !settings.pushoverAppToken) {
-    showStatus(status, t("keysMissing"), "error");
+    showStatus(status, t('keysMissing'), 'error');
     return;
   }
   // Request the permission before any await, while the click still counts as user input.
   if (!(await messenger.permissions.request(HOST_PERMISSION))) {
-    showStatus(status, t("permissionDenied"), "error");
+    showStatus(status, t('permissionDenied'), 'error');
     return;
   }
-  await withBusyButton($("validate-keys"), async () => {
+  await withBusyButton($('validate-keys'), async () => {
     const result = await validateUser({ token: settings.pushoverAppToken, user: settings.pushoverUserKey });
     if (!result.ok) {
-      showStatus(status, t("keysInvalid", [result.error]), "error");
+      showStatus(status, t('keysInvalid', [result.error]), 'error');
       return;
     }
-    $("device-options").replaceChildren(...result.devices.map(device => new Option(device, device)));
-    showStatus(status, t("keysValid", [result.devices.join(", ") || "–"]), "ok");
+    $('device-options').replaceChildren(...result.devices.map((device) => new Option(device, device)));
+    showStatus(status, t('keysValid', [result.devices.join(', ') || '–']), 'ok');
   });
 }
 
 async function onSendTest() {
-  const status = $("credentials-status");
+  const status = $('credentials-status');
   const settings = normalizeSettings(readForm());
   if (!checkKeys() || !settings.pushoverUserKey || !settings.pushoverAppToken) {
-    showStatus(status, t("keysMissing"), "error");
+    showStatus(status, t('keysMissing'), 'error');
     return;
   }
-  await withBusyButton($("send-test"), async () => {
-    const params = buildRequestParams(settings, { title: t("testTitle"), message: t("testMessage") });
+  await withBusyButton($('send-test'), async () => {
+    const params = buildRequestParams(settings, { title: t('testTitle'), message: t('testMessage') });
     const result = await sendNotification(params, { retry: false });
     await saveLastStatus(result);
     if (result.ok) {
-      showStatus(status, t("testSent"), "ok");
+      showStatus(status, t('testSent'), 'ok');
     } else {
-      showStatus(status, t("testFailed", [result.error]), "error");
+      showStatus(status, t('testFailed', [result.error]), 'error');
     }
   });
 }
 
 async function onLoadSounds() {
-  const status = $("delivery-status");
+  const status = $('delivery-status');
   const { pushoverAppToken: token } = normalizeSettings(readForm());
   if (!token || !isValidKey(token)) {
-    showStatus(status, t("tokenMissing"), "error");
+    showStatus(status, t('tokenMissing'), 'error');
     return;
   }
   // Request the permission before any await, while the click still counts as user input.
   if (!(await messenger.permissions.request(HOST_PERMISSION))) {
-    showStatus(status, t("permissionDenied"), "error");
+    showStatus(status, t('permissionDenied'), 'error');
     return;
   }
-  await withBusyButton($("load-sounds"), async () => {
+  await withBusyButton($('load-sounds'), async () => {
     const result = await fetchSounds(token);
     if (!result.ok) {
-      showStatus(status, t("soundsFailed", [result.error]), "error");
+      showStatus(status, t('soundsFailed', [result.error]), 'error');
       return;
     }
     await messenger.storage.local.set({ customSounds: result.sounds });
-    renderSounds(result.sounds, $("notificationSound").value);
-    showStatus(status, t("soundsLoaded", [String(Object.keys(result.sounds).length)]), "ok");
+    renderSounds(result.sounds, $('notificationSound').value);
+    showStatus(status, t('soundsLoaded', [String(Object.keys(result.sounds).length)]), 'ok');
   });
 }
 
@@ -272,6 +273,9 @@ function showStatus(element, text, kind, hideAfterMs = 0) {
   element.className = `status ${kind}`;
   element.hidden = false;
   if (hideAfterMs > 0) {
-    hideTimers.set(element, setTimeout(() => (element.hidden = true), hideAfterMs));
+    hideTimers.set(
+      element,
+      setTimeout(() => (element.hidden = true), hideAfterMs),
+    );
   }
 }

@@ -1,6 +1,6 @@
 # Screenshots
 
-The add-on has one screen, its settings page (*Add-ons and Themes → Pushover Notifier → Options*). These screenshots come from the end-to-end test in the current Thunderbird release, with test accounts and a local Pushover mock. Regenerate them with `scripts/docs-screenshots.sh` (see [Screenshots](../../README.md#screenshots)).
+The add-on has one screen, its settings page (_Add-ons and Themes → Pushover Notifier → Options_). These screenshots come from the end-to-end test in the current Thunderbird release, with test accounts and a local Pushover mock. Regenerate them with `scripts/docs-screenshots.sh` (see [Screenshots](../../README.md#screenshots)).
 
 ## After a fresh install
 
@@ -10,13 +10,13 @@ The settings page opens by itself after installing. Nothing is sent until you ti
 
 ## Keys checked
 
-*Check keys* verified the keys and listed the devices; one of the two accounts is monitored.
+_Check keys_ verified the keys and listed the devices; one of the two accounts is monitored.
 
 <img src="options-settings.png" alt="Top of the settings page: consent given, keys checked with the devices pixel and iphone, one of two accounts selected" width="800">
 
 ## All settings, with a failed delivery
 
-The whole page. *Last notification* at the bottom shows the last delivery, here an error Pushover returned for an invalid application token.
+The whole page. _Last notification_ at the bottom shows the last delivery, here an error Pushover returned for an invalid application token.
 
 <img src="options-delivery-error.png" alt="The whole settings page; the Last notification section shows a failed delivery: application token is invalid" width="800">
 

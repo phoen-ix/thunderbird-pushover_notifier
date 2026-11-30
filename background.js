@@ -6,7 +6,7 @@
 // The wait is deliberately short: a pending timer does not keep the event page
 // alive, and Thunderbird suspends idle event pages after about 30 seconds.
 
-import { isActive, loadSettings, saveLastStatus } from "./modules/settings.mjs";
+import { isActive, loadSettings, saveLastStatus } from './modules/settings.mjs';
 import {
   discardList,
   filterStillInInbox,
@@ -15,9 +15,9 @@ import {
   isInboxFolder,
   iterateMessages,
   queryAll,
-} from "./modules/mail.mjs";
-import { buildMailNotification, buildSummaryNotification, matchesAny, parseTerms } from "./modules/format.mjs";
-import { buildRequestParams, sendNotification } from "./modules/pushover.mjs";
+} from './modules/mail.mjs';
+import { buildMailNotification, buildSummaryNotification, matchesAny, parseTerms } from './modules/format.mjs';
+import { buildRequestParams, sendNotification } from './modules/pushover.mjs';
 
 // Time given to filters (including "after junk classification" filters and
 // IMAP moves) before checking whether a mail is still in the Inbox. The check
@@ -48,17 +48,17 @@ async function onNewMail(folder, messageList) {
   debugEnabled = settings.debugLogging;
 
   if (!isActive(settings)) {
-    debug("Ignoring new mail: notifications are disabled, not consented to, or keys are missing");
+    debug('Ignoring new mail: notifications are disabled, not consented to, or keys are missing');
     discardList(messageList);
     return;
   }
   if (!settings.selectedAccounts.includes(folder.accountId)) {
-    debug("Ignoring new mail in an account that is not selected:", folder.accountId);
+    debug('Ignoring new mail in an account that is not selected:', folder.accountId);
     discardList(messageList);
     return;
   }
   if (settings.inboxOnly && !isInboxFolder(folder)) {
-    debug("Ignoring new mail outside the Inbox:", folder.path);
+    debug('Ignoring new mail outside the Inbox:', folder.path);
     discardList(messageList);
     return;
   }
@@ -80,8 +80,8 @@ async function onNewMail(folder, messageList) {
       headerMessageId: message.headerMessageId,
       folderId: folder.id,
       accountId: folder.accountId,
-      author: message.author ?? "",
-      subject: message.subject ?? "",
+      author: message.author ?? '',
+      subject: message.subject ?? '',
       date: message.date,
     });
     queued++;
@@ -97,11 +97,14 @@ function scheduleFlush(now, wait) {
   firstQueuedAt ||= now;
   const due = Math.min(now + wait, firstQueuedAt + MAX_WAIT_MS);
   clearTimeout(flushTimer);
-  flushTimer = setTimeout(() => {
-    flushTimer = null;
-    // Flushes run one after another: Pushover asks for at most two parallel connections.
-    flushChain = flushChain.then(flush).catch(error => console.error("Pushover Notifier:", error));
-  }, Math.max(0, due - Date.now()));
+  flushTimer = setTimeout(
+    () => {
+      flushTimer = null;
+      // Flushes run one after another: Pushover asks for at most two parallel connections.
+      flushChain = flushChain.then(flush).catch((error) => console.error('Pushover Notifier:', error));
+    },
+    Math.max(0, due - Date.now()),
+  );
 }
 
 async function flush() {
@@ -119,7 +122,7 @@ async function flush() {
   let candidates = batch;
   if (settings.inboxOnly) {
     candidates = await filterStillInInbox(batch, {
-      get: id => messenger.messages.get(id),
+      get: (id) => messenger.messages.get(id),
       queryAll,
       skipJunk: settings.skipJunk,
     });
@@ -129,12 +132,12 @@ async function flush() {
     return;
   }
 
-  const senders = await Promise.all(candidates.map(candidate => getSenderName(candidate.author)));
+  const senders = await Promise.all(candidates.map((candidate) => getSenderName(candidate.author)));
   const accountNames = settings.showAccountName ? await getAccountNames(candidates) : new Map();
-  const send = notification => deliver(notification, settings, started);
+  const send = (notification) => deliver(notification, settings, started);
 
   if (settings.summaryThreshold > 0 && candidates.length >= settings.summaryThreshold) {
-    const accountIds = new Set(candidates.map(candidate => candidate.accountId));
+    const accountIds = new Set(candidates.map((candidate) => candidate.accountId));
     const accountName = accountIds.size === 1 ? accountNames.get(candidates[0].accountId) : undefined;
     const items = candidates.map((candidate, i) => ({ sender: senders[i], subject: candidate.subject }));
     await send(buildSummaryNotification(items, { accountName }, t));
@@ -142,7 +145,7 @@ async function flush() {
   }
 
   for (const [i, candidate] of candidates.entries()) {
-    const body = settings.includeBody ? await getBodyPreview(candidate.id) : "";
+    const body = settings.includeBody ? await getBodyPreview(candidate.id) : '';
     const notification = buildMailNotification(
       {
         sender: senders[i],
@@ -152,7 +155,7 @@ async function flush() {
         date: candidate.date,
       },
       settings,
-      t
+      t,
     );
     // Stop at the first failure: bad keys or an exhausted quota would fail for every mail.
     if (!(await send(notification))) {
@@ -166,9 +169,9 @@ async function deliver(notification, settings, started) {
     retry: Date.now() - started < RETRY_BUDGET_MS,
   });
   if (result.ok) {
-    debug("Notification sent");
+    debug('Notification sent');
   } else {
-    console.error("Pushover Notifier: sending the notification failed:", result.error);
+    console.error('Pushover Notifier: sending the notification failed:', result.error);
   }
   await saveLastStatus(result);
   return result.ok;
@@ -176,7 +179,7 @@ async function deliver(notification, settings, started) {
 
 async function getAccountNames(candidates) {
   const names = new Map();
-  for (const accountId of new Set(candidates.map(candidate => candidate.accountId))) {
+  for (const accountId of new Set(candidates.map((candidate) => candidate.accountId))) {
     try {
       const account = await messenger.accounts.get(accountId);
       if (account) {
@@ -190,14 +193,14 @@ async function getAccountNames(candidates) {
 }
 
 async function onInstalled({ reason, previousVersion }) {
-  if (reason === "install") {
+  if (reason === 'install') {
     await messenger.runtime.openOptionsPage();
     return;
   }
   // 2.0 asks for explicit consent before sending mail data to Pushover. Users
   // of 1.x who already entered their keys made that choice when they set it up.
-  if (reason === "update" && Number.parseInt(previousVersion, 10) < 2) {
-    const stored = await messenger.storage.local.get(["pushoverUserKey", "pushoverAppToken", "dataConsent"]);
+  if (reason === 'update' && Number.parseInt(previousVersion, 10) < 2) {
+    const stored = await messenger.storage.local.get(['pushoverUserKey', 'pushoverAppToken', 'dataConsent']);
     if (stored.dataConsent === undefined && stored.pushoverUserKey && stored.pushoverAppToken) {
       await messenger.storage.local.set({ dataConsent: true });
     }
@@ -206,6 +209,6 @@ async function onInstalled({ reason, previousVersion }) {
 
 function debug(...args) {
   if (debugEnabled) {
-    console.debug("Pushover Notifier:", ...args);
+    console.debug('Pushover Notifier:', ...args);
   }
 }
