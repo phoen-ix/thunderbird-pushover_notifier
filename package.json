@@ -30,7 +30,8 @@
       "web-ext-artifacts",
       "CHANGELOG.md",
       "CLAUDE.md",
-      "README.md"
+      "README.md",
+      "SECURITY.md"
     ]
   }
 }
