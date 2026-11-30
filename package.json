@@ -14,12 +14,16 @@
     "test:e2e": "sh tests/e2e/run.sh",
     "lint": "eslint --max-warnings=0 . && node scripts/lint.mjs",
     "lint:fix": "eslint --fix .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "build": "web-ext build --overwrite-dest --filename \"pushover-notifier-{version}.xpi\""
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "globals": "^17.14.0",
+    "prettier": "^3.10.1",
     "web-ext": "^10.8.0"
   },
   "webExt": {
