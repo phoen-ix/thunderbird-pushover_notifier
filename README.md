@@ -24,7 +24,7 @@ This add-on is not affiliated with or endorsed by Pushover. It was created indep
 - Thunderbird **140 or newer** (140 ESR, 153 ESR or the current release). Thunderbird 128 users can keep using version 1.3.3.1.
 - A Pushover account (user key) and a Pushover application (API token). You can create one at <https://pushover.net/apps/build>.
 
-## Setup
+## Quick start
 
 1. Download `pushover-notifier-<version>.xpi` from the [latest release](https://github.com/phoen-ix/thunderbird-pushover_notifier/releases/latest).
 2. In Thunderbird, open *Add-ons and Themes*, click the gear icon and choose *Install Add-on From File…*. The settings page opens automatically; later you reach it via *Add-ons and Themes → Pushover Notifier → Options*.
@@ -159,4 +159,4 @@ scripts/docs-screenshots.sh /tmp/shots # or somewhere else
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
