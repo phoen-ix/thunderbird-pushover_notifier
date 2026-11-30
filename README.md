@@ -94,11 +94,12 @@ Nothing is sent to the add-on's author or to anyone else, and the add-on collect
 The add-on is plain JavaScript (ES modules) without a build step. The tooling needs Node 26; the end-to-end image uses Node 26.13.1.
 
 ```sh
-npm ci             # installs web-ext and ESLint (dev only); .npmrc takes only versions published at least a day ago, runs no install scripts
+npm ci             # installs web-ext, ESLint and Prettier (dev only); .npmrc takes only versions published at least a day ago, runs no install scripts
 npm test           # unit tests (node:test)
 npm run test:e2e   # end-to-end tests in real Thunderbird builds (needs Docker)
 scripts/e2e.sh     # the same, keeping the log and screenshots in $ARTIFACTS
 npm run lint       # ESLint (eslint.config.mjs), then web-ext lint, warnings fail; scripts/lint.mjs skips only the Firefox-only ones ("messagesRead"/"accountsRead", Firefox for Android)
+npm run format     # Prettier (.prettierrc); npm run format:check only checks
 npm run build      # creates web-ext-artifacts/pushover-notifier-<version>.xpi
 ```
 
