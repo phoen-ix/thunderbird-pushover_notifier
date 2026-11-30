@@ -156,7 +156,7 @@ scripts/docs-screenshots.sh /tmp/shots # or somewhere else
 - `scripts/docs-screenshots.sh`: regenerates `docs/screenshots/`.
 - `scripts/e2e.sh`: runs the end-to-end test with its log and screenshots in `$ARTIFACTS`.
 - `scripts/lint.mjs`: the web-ext half of `npm run lint` (warnings fail except the Firefox-only ones).
-- `.github/workflows/`: CI (unit tests, lint, build, and the end-to-end test, one job per Thunderbird build) and the manual _Docs screenshots_ workflow.
+- `.github/workflows/`: CI (unit tests, lint, format check, build, and the end-to-end test, one job per Thunderbird build) and the manual _Docs screenshots_ workflow.
 
 ## License
 
