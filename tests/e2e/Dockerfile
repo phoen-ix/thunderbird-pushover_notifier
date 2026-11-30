@@ -21,3 +21,5 @@ RUN curl -fsSL "https://download-installer.cdn.mozilla.net/pub/thunderbird/relea
 ENV TB_BINARY=/opt/thunderbird/thunderbird
 ENV GREENMAIL_JAR=/opt/greenmail.jar
 WORKDIR /repo
+# The run writes only to /tmp (profiles, certificates) and the artifacts mount.
+USER node
