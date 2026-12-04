@@ -91,7 +91,7 @@ Nothing is sent to the add-on's author or to anyone else, and the add-on collect
 
 ## Development
 
-The add-on is plain JavaScript (ES modules) without a build step. The tooling needs Node 26; the end-to-end image uses Node 26.13.1.
+The add-on is plain JavaScript (ES modules) without a build step. The tooling needs Node 26; the end-to-end image uses Node 26.14.0.
 
 ```sh
 npm ci             # installs web-ext, ESLint and Prettier (dev only); .npmrc takes only versions published at least a day ago, runs no install scripts
