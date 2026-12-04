@@ -1,4 +1,4 @@
-# Pushover Notifier – Thunderbird Add-on
+# Pushover Notifier: Thunderbird Add-on
 
 Sends a [Pushover](https://pushover.net) notification to your phone (or any other Pushover device) when new mail arrives in Thunderbird. It is useful for mail accounts that don't allow forwarding.
 
