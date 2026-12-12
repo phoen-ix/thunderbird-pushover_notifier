@@ -24,7 +24,7 @@
     "eslint-config-prettier": "^10.1.9",
     "globals": "^17.14.0",
     "prettier": "^3.10.1",
-    "web-ext": "^10.8.0"
+    "web-ext": "^10.10.0"
   },
   "webExt": {
     "sourceDir": ".",
@@ -42,5 +42,8 @@
       "README.md",
       "SECURITY.md"
     ]
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }
