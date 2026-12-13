@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1
+
+No change in behaviour.
+
+- The add-on's code is reformatted (Prettier) and passes ESLint's recommended rules before `web-ext lint`.
+- The build tooling takes security fixes (node-forge, cross-spawn, minimatch).
+
 ## 2.0.0
 
 Rewrite for current Thunderbird versions (Manifest V3).
