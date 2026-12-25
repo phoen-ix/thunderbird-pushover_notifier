@@ -4,7 +4,7 @@ Sends a [Pushover](https://pushover.net) notification to your phone (or any othe
 
 <img src="docs/screenshots/options-settings.png" alt="The add-on's settings page: consent, checked Pushover keys with the devices found, and the accounts to monitor" width="800">
 
-**Status:** version 2.0.0 for Thunderbird 140 and newer, available as an `.xpi` on the [releases page](https://github.com/phoen-ix/thunderbird-pushover_notifier/releases).
+**Status:** version 2.0.1 for Thunderbird 140 and newer, available as an `.xpi` on the [releases page](https://github.com/phoen-ix/thunderbird-pushover_notifier/releases).
 
 This add-on is not affiliated with or endorsed by Pushover. It was created independently. Use at your own risk.
 
