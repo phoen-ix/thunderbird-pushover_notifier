@@ -497,7 +497,8 @@ async function main() {
     };
     await storage.set(legacySettings);
     const info = await install(REPO);
-    check(info?.version === '2.0.0' && info.manifestVersion === 3, '2.0.0 (Manifest V3) is loaded', info);
+    const { version: current } = JSON.parse(readFileSync(path.join(REPO, 'manifest.json'), 'utf8'));
+    check(info?.version === current && info.manifestVersion === 3, `${current} (Manifest V3) is loaded`, info);
     check(info?.warnings.length === 0, 'the manifest loads without warnings', info?.warnings);
     check(
       ['messagesRead', 'accountsRead', 'storage'].every((p) => info?.permissions.includes(p)),
